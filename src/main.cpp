@@ -26,7 +26,6 @@ void enableAutomaticLightSleep() {
 
 void setup() {
   Serial.begin(921600);
-  // delay(5000);
 
   // check if the ESP32-C3 woke up from Deep Sleep using GPIO
   esp_sleep_wakeup_cause_t wakeup_reason = esp_sleep_get_wakeup_cause();

@@ -66,7 +66,8 @@ Power consumption is reduced through:
 - MAX30102 shutdown mode,
 - IMU low-power motion detection,
 - disabled gyroscope,
-- batch-based sensor acquisition.
+- batch-based sensor acquisition,
+- hardware modifications to sensor modules.
 
 A physical **ON/OFF switch** is included to completely disconnect or enable device power when required.
 

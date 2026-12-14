@@ -17,7 +17,9 @@ The MAX30102 and IMU additionally use separate interrupt lines. The MAX30102 int
 
 ## Connection Diagram
 
-![Hardware connection diagram](../images/schematic.png)
+<p align="center">
+  <img src="../images/schematic.svg" width="800" alt="Hardware connection schematic">
+</p>
 
 ## I2C Bus
 

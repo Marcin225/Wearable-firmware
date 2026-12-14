@@ -4,6 +4,8 @@ The firmware reduces power consumption by switching between normal measurement, 
 
 The application uses two software operating modes, `WORK` and `CHECK`. Deep sleep is not represented as a `DeviceState` because the ESP32-C3 stops normal program execution while sleeping.
 
+Power consumption was also reduced at the hardware level. Selected modules were modified by removing unnecessary onboard power indicator LEDs that consumed current continuously whenever supply voltage was present. This reduced the baseline power draw of the prototype independently of the firmware power saving mechanisms.
+
 To reduce unnecessary processor activity and I2C communication, MAX30102 data is read from the FIFO in batches of approximately 28 samples every 280 ms instead of reading each sample individually.
 
 The IMU is configured to use only the accelerometer, while the gyroscope remains disabled to reduce power consumption. Accelerometer data is sufficient for motion artifact detection and motion-based wake-up.
@@ -56,6 +58,15 @@ Between consecutive checks, the MAX30102 is placed in shutdown mode and the IMU 
 
 ## State Flow
 
-![Power management flow](../images/power_management_flow.png)
+```mermaid
+stateDiagram-v2
+    [*] --> WORK
+    WORK --> WORK: Finger present
+    WORK --> DEEP_SLEEP: Finger absent for 15 s
+    DEEP_SLEEP --> CHECK: Motion above threshold detected
+    CHECK --> CHECK: No finger signal with<br/>motion above threshold
+    CHECK --> DEEP_SLEEP: No motion and no finger
+    CHECK --> WORK: Finger detected
+```
 
 The measurement session is reset as soon as finger contact is lost rather than only when deep sleep is entered. This prevents samples collected before and after a signal interruption from being combined into the same processing window.

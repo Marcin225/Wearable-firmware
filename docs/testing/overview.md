@@ -73,6 +73,12 @@ They are used to tune parameters such as:
 
 Each parameter set is evaluated against recorded reference data, allowing the configuration to be selected based on measured performance rather than manual trial and error.
 
+The project also includes a battery runtime test performed during continuous normal operation, which resulted in approximately 15 h 55 min of operation on the 3.7 V 400 mAh Li-Po battery.
+
+## Battery Runtime Test
+
+Battery runtime was measured during continuous normal operation with active sensing and BLE communication using the 3.7 V 400 mAh Li-Po battery. The prototype operated for approximately **15 h 55 min** on a single charge. Detailed results and recorded state-of-charge curve are available in the battery test documentation.
+
 ## Test Structure
 
 ```text

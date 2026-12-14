@@ -25,7 +25,6 @@ class MAX17048 {
         void sleep();
         void wakeUp();
         void reset();
-        // float readVoltage();
 
     private:
         uint8_t _i2caddr;

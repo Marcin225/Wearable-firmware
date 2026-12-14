@@ -41,6 +41,21 @@ The main acceptance criteria are:
 | Jogging | 100.00 | 2.60 | 4.55 | -0.29 | 24.15 | 89.44 | 96.27 |
 | Random motion | 91.30 | 3.67 | 4.88 | 1.20 | 12.30 | 73.47 | 93.88 |
 
+## External Dataset Validation
+
+Heart-rate estimation was additionally evaluated using the first four participants from the **HealthRing RingDatasetV2.1** dataset. The same recordings used for additional SpO₂ validation also contained reference HR values, allowing the algorithm to be tested on data acquired with a different measurement system.
+
+| Metric | Result |
+| :--- | ---: |
+| Valid ratio | 92.15% |
+| MAE | 1.95 BPM |
+| RMSE | 3.00 BPM |
+| Bias | -0.53 BPM |
+
+The results show good agreement with the provided reference HR values. The MAE of **1.95 BPM** and RMSE of **3.00 BPM** are comparable to the best results obtained from the custom validation recordings, while the small negative bias indicates only a slight tendency to underestimate heart rate.
+
+[HealthRing RingDatasetV2.1](https://zenodo.org/records/24684562)
+
 ## HR Tracking Across Datasets
 
 The following plots compare the ECG reference HR with the raw HR produced by the state machine and the final smoothed HR output.

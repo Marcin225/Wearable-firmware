@@ -1,8 +1,8 @@
 # SmartBand
 
-SmartBand is a wearable device based on the ESP32-C3 for real-time heart-rate and SpO2 estimation using optical PPG signals.
+SmartBand is a wearable device based on the ESP32-C3 for real-time heart-rate and SpO₂ estimation using optical PPG signals.
 
-The system combines PPG measurements with accelerometer data for motion-aware heart-rate estimation and includes BLE communication, battery monitoring and power-efficient operation.
+The system combines PPG measurements with accelerometer data for motion-aware heart-rate estimation, BLE communication, battery monitoring and power-efficient operation.
 
 <p align="center">
   <img src="docs/images/prototype.png" width="750" alt="SmartBand prototype">
@@ -27,7 +27,9 @@ A companion mobile application receives measurement results from the device over
 Unreliable HR or SpO2 measurements are displayed as `--`.
 
 <p align="center">
-  <img src="docs/images/app_dark.png" width="320" alt="SmartBand mobile application">
+  <img src="docs/images/app_dark.png" width="300" alt="SmartBand App Dark Mode">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/images/app_light.png" width="300" alt="SmartBand App Light Mode">
 </p>
 
 <p align="center">
@@ -38,7 +40,7 @@ Unreliable HR or SpO2 measurements are displayed as `--`.
 
 Heart-rate estimation was validated against an ECG chest strap using seven recordings covering rest, controlled arm movements, walking, jogging and irregular whole-body motion.
 
-The algorithm maintained low HR estimation error across most tested conditions, including continuous movement.
+The algorithm achieved low HR estimation error across most tested conditions, including continuous movement.
 
 All validation recordings were collected from a single participant.
 
@@ -68,9 +70,11 @@ All validation recordings were collected from a single participant.
 
 ## Battery Life
 
-Battery runtime is measured using the 3.7 V 400 mAh Li-Po battery during normal continuous operation without entering deep sleep.
+Battery runtime was measured using the 3.7 V 400 mAh Li-Po battery during continuous normal operation with active sensing and BLE communication.
 
-**Measured runtime:** *to be added after battery-life testing.*
+**Measured runtime:** 15 h 55 min
+
+[Detailed battery test results](docs/testing/battery_discharge.md)
 
 ## Documentation
 

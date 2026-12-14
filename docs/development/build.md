@@ -64,21 +64,6 @@ The main Python dependencies include:
 - `scipy`
 - `matplotlib`
 
-## Development Workflow
-
-The typical development workflow is:
-
-```mermaid
-flowchart TD
-    PY[Python reference algorithm] --> CPP[C++ / fixed-point implementation]
-    CPP --> WRAP[Native C++ wrapper]
-    WRAP --> VAL[Python validation]
-    VAL --> FW[ESP32-C3 firmware]
-    FW --> TEST[Recorded-data validation]
-```
-
-Firmware compilation and hardware testing are therefore kept separate from native algorithm verification and offline analysis.
-
 ## PlatformIO Limitations
 
 PlatformIO is used mainly for building and uploading the embedded firmware.

@@ -1,5 +1,4 @@
 #include "tasks.h"
-
 #include "config.h"
 #include "SystemContext.h"
 #include "collector_task/collector_context.h"
@@ -89,9 +88,9 @@ void vCollectAndFilterDataTask(void *pvParameters) {
                             if (xTaskGetTickCount() - state.finger_removed_time >= pdMS_TO_TICKS(15000)) {
                                 state.is_finger_removed = false;
 
-                                // sysCtx->mpuSensor.getISRStatus();
                                 sysCtx->maxSensor.shutDown();
                                 sysCtx->mpuSensor.enableWakeOnMotion();
+                                esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
                                 esp_deep_sleep_start();
                             }
 
@@ -101,8 +100,6 @@ void vCollectAndFilterDataTask(void *pvParameters) {
                         state.is_finger_removed = false;
 
                         MpuSample rawMpuData = interpolateMpu(mpuBatch, mpuCount, s, maxCount);
-
-                        // Serial.println(mpuCount); Serial.print(" "); Serial.print(maxCount); Serial.println("");
                         
                         currentBuffer->sample_buffer_Ir[state.buffer_idx] = processChannel(sysCtx->filter, filters.ir, rawMaxData.Ir, state.first_sample);
                         currentBuffer->sample_buffer_Red[state.buffer_idx] = processChannel(sysCtx->filter, filters.red, rawMaxData.Red, state.first_sample);
@@ -124,7 +121,6 @@ void vCollectAndFilterDataTask(void *pvParameters) {
                         int batteryPercent = 0;
                         batteryPercent = sysCtx->batterySensor.readBatteryPercent();
                         if (batteryPercent >= 0) {
-                            batteryPercent = (batteryPercent * 100 + 47) / 94; // 94 % is max observed raw SOC value (MAX17048) -> scale to 100 %
                             batteryPercent = constrain(batteryPercent, 0, 100);
                             sysCtx->batteryPercent.store(batteryPercent, std::memory_order_relaxed);
                         }else {
@@ -193,9 +189,10 @@ void vCollectAndFilterDataTask(void *pvParameters) {
                                 if (state.no_motion_counter >= 3) {
 
                                     state.PULSATION_DELAY = 3000;
-                                    // sysCtx->mpuSensor.getISRStatus();
+                                    
                                     sysCtx->maxSensor.shutDown();
                                     sysCtx->mpuSensor.enableWakeOnMotion();
+                                    esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
                                     esp_deep_sleep_start();
                                 }
                             } else {
@@ -221,12 +218,6 @@ void vCollectAndFilterDataTask(void *pvParameters) {
                     break;
                 }
         }
-
-            // Stack Size
-
-            // Serial.print("Free stack (High Water Mark): collector ");
-            // Serial.println(uxTaskGetStackHighWaterMark(NULL));
-
     }
 }
 
@@ -305,20 +296,6 @@ void vCalculateVitalsTask(void *pvParameters) {
             heartRate = result.heartRate;
             spo2 = result.spo2;
             hrSmooth = sysCtx->algorithm.smooth_hr(heartRate);
-            
-            // Serial.print(hrSmooth);
-            // Serial.print(" ");
-            // Serial.print(spo2);
-            // Serial.print(" ");
-            // Serial.print(sysCtx->algorithm.getState());
-            // Serial.print("\n");
-            // int batteryPercent = sysCtx->batteryPercent.load(std::memory_order_relaxed);
-            // if (batteryPercent < 0) {
-            //     batteryPercent = 0;
-            // }
-            // Serial.print(batteryPercent);
-            // Serial.print("\n");
-            // Serial.print("\n");
 
             if (sysCtx->BLE.getConnectionState()) {
                 int batteryPercent = sysCtx->batteryPercent.load(std::memory_order_relaxed);
@@ -333,10 +310,5 @@ void vCalculateVitalsTask(void *pvParameters) {
         if (xQueueSend(sysCtx->emptyQueue, &processingBuffer, portMAX_DELAY) != pdTRUE) {
             Serial.println("Failed to return buffer to emptyQueue");
         }
-
-        // Stack Size
-
-        // Serial.print("Free stack (High Water Mark): calculation");
-        // Serial.println(uxTaskGetStackHighWaterMark(NULL));
     }
 }

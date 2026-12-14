@@ -10,6 +10,14 @@ The complete recordings and raw datasets are available here:
 
 [Google Drive – validation recordings](https://drive.google.com/drive/folders/1DDzSgPqNOSl7SWRH2JdoCzcJggn3kJec?usp=sharing)
 
+## External Validation Dataset
+
+For additional SpO₂ validation, data from the first four participants of the **HealthRing RingDatasetV2.1** dataset were used. The selected recordings were collected at rest during controlled reduction of blood oxygen saturation, providing a wider reference range than the custom measurements.
+
+The recordings contained red and infrared PPG signals, 3-axis accelerometer data, reference HR and SpO₂ values sampled at approximately 100 Hz. In total, approximately 100 minutes of data were analyzed. The same recordings were also used for an additional comparison of the HR estimation results with the provided reference values.
+
+[HealthRing RingDatasetV2.1](https://zenodo.org/records/24684562)
+
 ## Dataset Overview
 
 | File | Duration | Initial rest | Activity |

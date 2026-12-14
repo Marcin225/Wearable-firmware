@@ -60,16 +60,6 @@ void MAX17048::reset() {
     delay(200);
 }
 
-// float MAX17048::readVoltage() {
-//     int raw = readRegister(MAX17048_VCELL);
-
-//     if (raw < 0) {
-//         return -1.0f;
-//     }
-
-//     return raw * 78.125e-6f;
-// }
-
 int MAX17048::readBatteryPercent() {
     int socRaw = readRegister(MAX17048_SOC);
 
